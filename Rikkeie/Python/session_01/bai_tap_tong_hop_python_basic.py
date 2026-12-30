@@ -66,18 +66,19 @@ def tao_ma_benh_nhan(nam_sinh, ma_da_dung):
 
 def nhap_benh_nhan(ma_da_dung):
     print("\n--- NHẬP THÔNG TIN BỆNH NHÂN ---")
+    nam_sinh = nhap_nam_sinh()
     thong_tin = {
         "Tên bệnh nhân": nhap_chuoi("Tên bệnh nhân: "),
-        # "Giới tính": nhap_gioi_tinh(),
-        # "Năm sinh": nhap_nam_sinh(),
-        # "Số điện thoại": nhap_so_dien_thoai(),
-        # "Email": nhap_email(),
-        # "Triệu chứng ban đầu": nhap_chuoi("Triệu chứng ban đầu: "),
-        # "Chi phí khám": nhap_chi_phi(),
+        "Giới tính": nhap_gioi_tinh(),
+        "Năm sinh": nam_sinh,
+        "Số điện thoại": nhap_so_dien_thoai(),
+        "Email": nhap_email(),
+        "Triệu chứng ban đầu": nhap_chuoi("Triệu chứng ban đầu: "),
+        "Chi phí khám": nhap_chi_phi(),
     }
-    ma_benh_nhan = tao_ma_benh_nhan(2001, ma_da_dung)
+    ma_benh_nhan = tao_ma_benh_nhan(nam_sinh, ma_da_dung)
 
-    return {"Mã bệnh nhân: ": ma_benh_nhan, **thong_tin}
+    return {"Mã bệnh nhân": ma_benh_nhan, **thong_tin}
 
 
 def hien_thi(danh_sach):
